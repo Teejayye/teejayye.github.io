@@ -39,6 +39,19 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .note b{color:var(--text)}
 footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
 @media (max-width:560px){.wrap{padding:24px 14px 40px}h1{font-size:23px}.grid{grid-template-columns:1fr}.next a{margin-left:0}}
+
+.creator{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.av{width:44px;height:44px;border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;flex:0 0 44px;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.cr-txt{flex:1;min-width:180px;line-height:1.35}.cr-txt b{font-size:15.5px}.cr-txt span{display:block;color:var(--muted);font-size:13.5px}
+.soc{display:flex;gap:8px;flex-wrap:wrap}
+.sb{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;background:#0d0d0d;color:#fff;font-size:13.5px;font-weight:600;border:1px solid #0d0d0d;transition:transform .15s,background .15s,border-color .15s}
+.sb svg{width:16px;height:16px;flex:0 0 16px}
+.sb:hover{transform:translateY(-1px)}.sb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sb.ig:hover{background:#e1306c;border-color:#e1306c}.sb.tt:hover{background:#111;border-color:#25f4ee;box-shadow:2px 2px 0 #fe2c55}.sb.li:hover{background:#0a66c2;border-color:#0a66c2}.sb.dc:hover{background:#5865f2;border-color:#5865f2}
+@media (prefers-color-scheme:dark){.sb,.av{border-color:#3a3f47}.av{box-shadow:0 0 0 3px var(--card),0 0 0 4px #3a3f47}}
+.foot-soc{display:flex;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap}.foot-soc a{color:var(--muted)}.foot-soc a:hover{color:var(--text)}
+@media (max-width:560px){.creator{padding:12px}.sb .lbl{display:none}.sb{width:40px;height:40px;padding:0;justify-content:center}.sb svg{width:18px;height:18px}.soc{width:100%;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.sb{transition:none}.sb:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -52,6 +65,7 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
     </div>
   </header>
 
+
   <div id="next"></div>
 
   <h2>Courses</h2>
@@ -62,6 +76,11 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
 
   <div class="note">
     <b>Your progress is safe.</b> Each portal saves your answers, scores and settings in your own browser on this device. Nothing is uploaded, and opening a portal from here or from its own link gives the same saved progress. Tip: on your phone, use <b>Share → Add to Home Screen</b> to keep this page like an app.
+  </div>
+  <div class="creator" style="margin-top:18px">
+    <div class="av" aria-hidden="true">TJ</div>
+    <div class="cr-txt"><b>Made by T.J. · @tjvk1802</b><span>Did this help you study? Follow me or say hi 👋</span></div>
+    <nav class="soc" aria-label="Socials"><a class="sb ig" href="https://instagram.com/tjvk1802" target="_blank" rel="noopener" aria-label="Instagram: @tjvk1802" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">@tjvk1802</span></a><a class="sb dc" href="https://discord.com/users/1075793159432450150" target="_blank" rel="noopener" aria-label="Discord: tjvk1802" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.8-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg><span class="lbl">tjvk1802</span></a></nav>
   </div>
   <footer>Unofficial student-made study material. Not affiliated with the University of Amsterdam.</footer>
 </div>

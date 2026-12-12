@@ -8,63 +8,160 @@
 <meta name="theme-color" content="#2f6feb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study portals">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6feb'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='48' text-anchor='middle' font-size='46'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<script>
+  /* Theme choice for THIS page only. Its own key, so it never touches any portal's saved progress. */
+  (function () {
+    var k = 'studyhub_xmas', v = null;
+    try { v = localStorage.getItem(k); } catch (e) {}
+    var on = v === null ? new Date().getMonth() === 11 : v === '1';
+    if (on) document.documentElement.classList.add('xmas');
+  })();
+</script>
 <style>
-:root{--bg:#fff;--side:#f7f7f5;--card:#fff;--text:#1f2328;--muted:#6b7280;--line:#e7e7e4;--accent:#2f6feb;--accent-soft:#e8f0fe;--warn:#b26b00;--warn-soft:#fff4e0;--ok:#1a7f37;--ok-soft:#e6f4ea;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#16181c;--side:#1d2025;--card:#1f2228;--text:#e6e6e6;--muted:#9aa0a6;--line:#2e3238;--accent:#5b8ff9;--accent-soft:#1f2a44;--warn:#f0a441;--warn-soft:#3a2b12;--ok:#4cc26a;--ok-soft:#183322;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35)}}
+:root{
+  --bg:#fbfbfa;--bg2:#f3f4f6;--card:#fff;--text:#1a1d21;--muted:#646b75;--line:#e6e6e3;
+  --accent:#2f6feb;--accent2:#7c3aed;--accent-soft:#e8f0fe;
+  --warn:#b45309;--warn-soft:#fff4e0;--ok:#15803d;--ok-soft:#e7f5ec;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);--shadow-h:0 2px 4px rgba(16,24,40,.06),0 18px 40px rgba(16,24,40,.12);
+  --glow1:rgba(47,111,235,.10);--glow2:rgba(124,58,237,.08);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115;--bg2:#171a20;--card:#1a1e25;--text:#e9eaec;--muted:#9aa1ab;--line:#2a2f38;
+  --accent:#6c9cff;--accent2:#a78bfa;--accent-soft:#1d2840;
+  --warn:#f5b04a;--warn-soft:#33260f;--ok:#4ade80;--ok-soft:#13291c;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.55);
+  --glow1:rgba(108,156,255,.10);--glow2:rgba(167,139,250,.08);
+}}
+/* ---------- Christmas palette ---------- */
+html.xmas{--accent:#c8102e;--accent2:#1f7a45;--accent-soft:#fdecee;--bg:#fffaf3;--bg2:#fbf1e3;--line:#efe3d2;--glow1:rgba(200,16,46,.10);--glow2:rgba(31,122,69,.10);--gold:#c99a2e}
+@media (prefers-color-scheme:dark){html.xmas{--accent:#ff5a6e;--accent2:#3ecf7e;--accent-soft:#3a1820;--bg:#0b1020;--bg2:#121933;--card:#141b30;--line:#26304d;--glow1:rgba(255,90,110,.12);--glow2:rgba(62,207,126,.10);--gold:#f2c75c}}
+
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:80vh;pointer-events:none;z-index:0;background:radial-gradient(40% 50% at 25% 30%,var(--glow1),transparent 70%),radial-gradient(35% 45% at 78% 20%,var(--glow2),transparent 70%)}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:40px 20px 60px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.logo{width:48px;height:48px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:0 0 48px}
-h1{font-size:28px;margin:0;line-height:1.2}
-.sub{color:var(--muted);margin:2px 0 0;font-size:15px}
-.next{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 16px;margin:22px 0 8px;font-weight:600}
-.next a{margin-left:auto;background:var(--warn);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
-@media (prefers-color-scheme:dark){.next a{color:#1f1300}}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:30px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:64px 20px 56px}
+
+/* ---------- theme toggle ---------- */
+.toggle{position:fixed;top:14px;right:14px;z-index:20;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);font:600 13.5px/1 inherit;cursor:pointer;box-shadow:var(--shadow)}
+.toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sw{width:42px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s}
+html.xmas .sw{background:var(--accent)}html.xmas .sw::after{transform:translateX(16px)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+h1{font-size:clamp(40px,7.5vw,68px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 12px;font-weight:800}
+h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(16px,2.2vw,19px);margin:0 auto;max-width:560px}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+.xm-only{display:none}html.xmas .xm-only{display:inline}html.xmas .nx-only{display:none}
+
+/* ---------- next exam ---------- */
+.next{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:10px}
+.next::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.nx-label{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.nx-title{font-size:21px;font-weight:750;margin:2px 0 2px;line-height:1.25}
+.nx-date{color:var(--muted);font-size:14.5px}
+.cd{display:flex;gap:8px;align-items:center}
+.cd .u{min-width:64px;text-align:center;padding:10px 6px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.cd b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd small{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nx-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- sections + cards ---------- */
+h2{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:40px 0 14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s;isolation:isolate}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--c),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}.card:hover::after{opacity:1}
 .card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:22px;background:var(--c-soft);flex:0 0 42px}
-.pill{font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap}
-.p-exam{background:var(--accent-soft);color:var(--accent)}.p-soon{background:var(--warn-soft);color:var(--warn)}.p-done{background:var(--ok-soft);color:var(--ok)}.p-tool{background:var(--side);color:var(--muted);border:1px solid var(--line)}
-.title{font-weight:700;font-size:18px;margin-top:6px;line-height:1.3}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 14%,transparent);transition:transform .25s}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06)}
+.pill{font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 11px;white-space:nowrap}
+.p-exam{background:var(--accent-soft);color:var(--accent)}.p-soon{background:var(--warn-soft);color:var(--warn)}.p-done{background:var(--ok-soft);color:var(--ok)}.p-tool{background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+.title{font-weight:750;font-size:18.5px;margin-top:8px;line-height:1.3;letter-spacing:-.01em}
 .desc{color:var(--muted);font-size:14.5px;flex:1}
-.go{color:var(--accent);font-weight:600;font-size:14.5px;margin-top:6px}
-.note{margin-top:34px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--side);font-size:14.5px;color:var(--muted)}
-.note b{color:var(--text)}
-footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
-@media (max-width:560px){.wrap{padding:24px 14px 40px}h1{font-size:23px}.grid{grid-template-columns:1fr}.next a{margin-left:0}}
+.go{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14.5px;margin-top:10px}
+.go i{font-style:normal;transition:transform .2s}.card:hover .go i{transform:translateX(4px)}
 
-.creator{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
-.av{width:44px;height:44px;border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;flex:0 0 44px;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+/* ---------- note, creator, footer ---------- */
+.note{display:flex;gap:14px;align-items:flex-start;margin-top:40px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);font-size:14.5px;color:var(--muted)}
+.note .ni{font-size:22px;line-height:1}.note b{color:var(--text)}
+.creator{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.av{width:46px;height:46px;border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 46px;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+html.xmas .av{background:linear-gradient(135deg,#c8102e,#8a0b1f);box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--gold)}
 .cr-txt{flex:1;min-width:180px;line-height:1.35}.cr-txt b{font-size:15.5px}.cr-txt span{display:block;color:var(--muted);font-size:13.5px}
 .soc{display:flex;gap:8px;flex-wrap:wrap}
-.sb{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;background:#0d0d0d;color:#fff;font-size:13.5px;font-weight:600;border:1px solid #0d0d0d;transition:transform .15s,background .15s,border-color .15s}
+.sb{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:99px;background:#0d0d0d;color:#fff;font-size:13.5px;font-weight:600;border:1px solid #0d0d0d;transition:transform .15s,background .15s,border-color .15s}
 .sb svg{width:16px;height:16px;flex:0 0 16px}
 .sb:hover{transform:translateY(-1px)}.sb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sb.ig:hover{background:#e1306c;border-color:#e1306c}.sb.tt:hover{background:#111;border-color:#25f4ee;box-shadow:2px 2px 0 #fe2c55}.sb.li:hover{background:#0a66c2;border-color:#0a66c2}.sb.dc:hover{background:#5865f2;border-color:#5865f2}
-@media (prefers-color-scheme:dark){.sb,.av{border-color:#3a3f47}.av{box-shadow:0 0 0 3px var(--card),0 0 0 4px #3a3f47}}
-.foot-soc{display:flex;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap}.foot-soc a{color:var(--muted)}.foot-soc a:hover{color:var(--text)}
-@media (max-width:560px){.creator{padding:12px}.sb .lbl{display:none}.sb{width:40px;height:40px;padding:0;justify-content:center}.sb svg{width:18px;height:18px}.soc{width:100%;justify-content:flex-start}}
-@media (prefers-reduced-motion:reduce){.sb{transition:none}.sb:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.sb.ig:hover{background:#e1306c;border-color:#e1306c}.sb.dc:hover{background:#5865f2;border-color:#5865f2}
+@media (prefers-color-scheme:dark){.sb{border-color:#3a3f47}}
+footer{margin-top:26px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ---------- entrance animation ---------- */
+.rise{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- Christmas extras ---------- */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}html.xmas #snow{display:block}
+.lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:15;pointer-events:none;display:none}
+html.xmas .lights{display:block}
+.lights svg{width:100%;height:46px;display:block}
+.bulb{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:1;filter:drop-shadow(0 0 5px currentColor)}50%{opacity:.35;filter:none}}
+html.xmas .wrap{padding-top:82px}
+html.xmas .card::before{content:"";position:absolute;left:14px;right:14px;top:-6px;height:14px;border-radius:10px;background:#dde7f4;-webkit-mask:radial-gradient(7px 7px at 50% 50%,#000 98%,transparent) 0 0/22px 100% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat;mask:radial-gradient(7px 7px at 50% 50%,#000 98%,transparent) 0 0/22px 100% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat;z-index:2}
+@media (prefers-color-scheme:dark){html.xmas .card::before{background:#eef3ff}}
+html.xmas h1 .grad{background-image:linear-gradient(100deg,var(--accent),var(--gold))}
+html.xmas .next{background:linear-gradient(135deg,#b30e28,#7f0a1d);color:#fff;border-color:transparent}
+html.xmas .next::before{inset:0 auto 0 62%;width:16px;background:linear-gradient(90deg,#e9c46a,#f6dc8c,#c99a2e)}
+html.xmas .next::after{content:"🎀";position:absolute;left:calc(62% - 14px);top:-6px;font-size:30px}
+html.xmas .nx-label{color:#ffd98a}html.xmas .nx-date{color:#ffe2e6}
+html.xmas .cd .u{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}html.xmas .cd small{color:#ffe2e6}
+html.xmas .next .btn{background:#fff;color:#a30d24;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+html.xmas .eyebrow .dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tree{display:none}html.xmas .tree{display:inline-block;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* ---------- responsive + motion ---------- */
+@media (max-width:640px){
+  .wrap{padding:76px 14px 40px}html.xmas .wrap{padding-top:92px}
+  .next{grid-template-columns:1fr;padding:20px}.nx-right{justify-content:flex-start}
+  html.xmas .next::before{inset:auto 0 46% 0;width:auto;height:12px}html.xmas .next::after{left:auto;right:16px;top:calc(54% - 22px)}
+  .cd .u{min-width:58px}.cd b{font-size:24px}
+  .grid{grid-template-columns:1fr}
+  .sb .lbl{display:none}.sb{width:42px;height:42px;padding:0;justify-content:center}.sb svg{width:18px;height:18px}
+  .toggle .tl{display:none}.toggle{padding:0 6px 0 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo" aria-hidden="true">S</div>
-    <div>
-      <h1>Study portals</h1>
-      <p class="sub">UvA courses · free · works offline · no account needed</p>
-    </div>
-  </header>
+<div class="lights" aria-hidden="true"><svg id="lightsSvg" preserveAspectRatio="none"></svg></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
+<button class="toggle" id="toggle" type="button" aria-pressed="false" title="Christmas theme on/off">
+  <span aria-hidden="true">🎄</span><span class="tl">Christmas</span><span class="sw" aria-hidden="true"></span>
+</button>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow rise" style="--i:0"><span class="dot"></span><span class="nx-only">UvA · free study portals</span><span class="xm-only">Happy holidays & good luck with your exams</span></span>
+    <h1 class="rise" style="--i:1"><span class="tree" aria-hidden="true">🎄</span> Study <span class="grad">portals</span></h1>
+    <p class="sub rise" style="--i:2">Summaries, practice questions, past exams and mock exams for your UvA courses. Free, works offline, no account needed.</p>
+    <div class="chips rise" style="--i:3" id="chips"></div>
+  </section>
 
   <div id="next"></div>
 
@@ -74,65 +171,120 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
   <h2>Tools</h2>
   <div class="grid" id="tools"></div>
 
-  <div class="note">
-    <b>Your progress is safe.</b> Each portal saves your answers, scores and settings in your own browser on this device. Nothing is uploaded, and opening a portal from here or from its own link gives the same saved progress. Tip: on your phone, use <b>Share → Add to Home Screen</b> to keep this page like an app.
-  </div>
-  <div class="creator" style="margin-top:18px">
+  <div class="note"><span class="ni" aria-hidden="true">🔒</span><div><b>Your progress is safe.</b> Each portal saves your answers, scores and settings in your own browser on this device. Nothing is uploaded, and opening a portal from here or from its own link gives the same saved progress. Tip: on your phone, use <b>Share → Add to Home Screen</b> to keep this page like an app.</div></div>
+
+  <div class="creator">
     <div class="av" aria-hidden="true">TJ</div>
     <div class="cr-txt"><b>Made by T.J. · @tjvk1802</b><span>Did this help you study? Follow me or say hi 👋</span></div>
-    <nav class="soc" aria-label="Socials"><a class="sb ig" href="https://instagram.com/tjvk1802" target="_blank" rel="noopener" aria-label="Instagram: @tjvk1802" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">@tjvk1802</span></a><a class="sb dc" href="https://discord.com/users/1075793159432450150" target="_blank" rel="noopener" aria-label="Discord: tjvk1802" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.8-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg><span class="lbl">tjvk1802</span></a></nav>
+    <nav class="soc" aria-label="Socials">
+      <a class="sb ig" href="https://instagram.com/tjvk1802" target="_blank" rel="noopener" aria-label="Instagram: @tjvk1802" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">@tjvk1802</span></a>
+      <a class="sb dc" href="https://discord.com/users/1075793159432450150" target="_blank" rel="noopener" aria-label="Discord: tjvk1802" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.8-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg><span class="lbl">tjvk1802</span></a>
+    </nav>
   </div>
   <footer>Unofficial student-made study material. Not affiliated with the University of Amsterdam.</footer>
 </div>
 
 <script>
 /* ===== Edit this list to add a course: copy one block, change the fields. =====
-   path  = the repo name (the part after teejayye.github.io/)
-   exam  = 'YYYY-MM-DD' (leave '' if there is no exam date)            */
+   path = the repo name (the part after teejayye.github.io/)
+   exam = 'YYYY-MM-DD' ('' if none) · time = 'HH:MM' start time ('' if unknown) */
 const PORTALS = [
   { kind: 'course', path: 'Quantitative-Data-Analysis-2', icon: '📊', color: '#7c3aed',
-    title: 'Quantitative Data Analysis 2', desc: 'PCA, ANOVA, factorial ANOVA, regression and logistic regression. Past exams, mocks, Canvas quizzes and Teach me lessons.', exam: '2026-12-18' },
+    title: 'Quantitative Data Analysis 2', desc: 'PCA, ANOVA, factorial ANOVA, regression and logistic regression. Practice questions, mock exams and Teach me lessons.', exam: '2026-12-18', time: '12:00' },
   { kind: 'course', path: 'Finance-1---UvA', icon: '💶', color: '#059669',
-    title: 'Finance 1 for Business', desc: 'Final exam portal: summaries, formulas and practice for every topic.', exam: '2026-12-14' },
+    title: 'Finance 1 for Business', desc: 'Final exam portal: summaries, formulas and practice for every topic.', exam: '2026-12-14', time: '' },
   { kind: 'course', path: 'Managerial-accounting---Marketing---Digital-innovation-----UvA-Y2-BA', icon: '📚', color: '#d97706',
-    title: 'Exam Room · BA year 2', desc: 'Managerial accounting, Marketing and Digital innovation.', exam: '' },
+    title: 'Exam Room · BA year 2', desc: 'Managerial accounting, Marketing and Digital innovation.', exam: '', time: '' },
   { kind: 'tool', path: 'UvA-Grade-Calculator', icon: '🧮', color: '#64748b',
     title: 'UvA grade calculator', desc: 'Rounding, pass marks, weighted averages and the score you need to reach your target.' }
 ];
 
 const BASE = location.hostname.endsWith('github.io') ? '/' : 'https://teejayye.github.io/';
-const DAY = 864e5;
-const todayStart = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+const DAY = 864e5, $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const fmt = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const examAt = p => { const d = parseDay(p.exam); if (p.time) { const [h, mi] = p.time.split(':').map(Number); d.setHours(h, mi); } return d; };
+const fmt = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtS = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const href = p => BASE + encodeURI(p.path) + '/';
 
 function pill(p) {
   if (p.kind === 'tool') return '<span class="pill p-tool">Tool</span>';
   if (!p.exam) return '';
-  const d = parseDay(p.exam), days = Math.round((d - todayStart) / DAY);
+  const d = parseDay(p.exam), days = Math.round((d - today0()) / DAY);
   if (days < 0) return '<span class="pill p-done">Exam done ✓</span>';
   if (days === 0) return '<span class="pill p-soon">Exam today · good luck!</span>';
-  if (days <= 7) return `<span class="pill p-soon">Exam ${fmt(d)} · ${days === 1 ? 'tomorrow' : 'in ' + days + ' days'}</span>`;
-  return `<span class="pill p-exam">Exam ${fmt(d)}</span>`;
+  if (days <= 7) return `<span class="pill p-soon">${fmtS(d)} · ${days === 1 ? 'tomorrow' : 'in ' + days + ' days'}</span>`;
+  return `<span class="pill p-exam">Exam ${fmtS(d)}</span>`;
 }
-function card(p) {
-  return `<a class="card" href="${BASE}${encodeURI(p.path)}/" style="--c-soft:${p.color}22">
-    <div class="top"><div class="ico" aria-hidden="true">${p.icon}</div>${pill(p)}</div>
-    <div class="title">${esc(p.title)}</div>
-    <div class="desc">${esc(p.desc)}</div>
-    <div class="go">Open ${p.kind === 'tool' ? 'tool' : 'study portal'} →</div></a>`;
-}
-// upcoming exams first, then the rest, finished exams last
-const rank = p => { if (!p.exam) return 1e9; const t = parseDay(p.exam) - todayStart; return t < 0 ? 2e9 + t : t; };
+const card = (p, i) => `<a class="card rise" style="--c:${p.color};--i:${i + 4}" href="${href(p)}">
+  <div class="top"><div class="ico" aria-hidden="true">${p.icon}</div>${pill(p)}</div>
+  <div class="title">${esc(p.title)}</div><div class="desc">${esc(p.desc)}</div>
+  <div class="go">Open ${p.kind === 'tool' ? 'tool' : 'study portal'} <i aria-hidden="true">→</i></div></a>`;
+
+const rank = p => { if (!p.exam) return 1e13; const t = parseDay(p.exam) - today0(); return t < 0 ? 2e13 + t : t; };
 const courses = PORTALS.filter(p => p.kind === 'course').sort((a, b) => rank(a) - rank(b));
-document.getElementById('courses').innerHTML = courses.map(card).join('');
-document.getElementById('tools').innerHTML = PORTALS.filter(p => p.kind === 'tool').map(card).join('');
-const up = courses.find(p => p.exam && parseDay(p.exam) >= todayStart);
+const tools = PORTALS.filter(p => p.kind === 'tool');
+$('courses').innerHTML = courses.map(card).join('');
+$('tools').innerHTML = tools.map((p, i) => card(p, i + courses.length)).join('');
+$('chips').innerHTML = [`📚 ${courses.length} courses`, `🧮 ${tools.length} tool${tools.length === 1 ? '' : 's'}`, '📱 phone + laptop', '🌙 dark mode'].map(t => `<span class="chip">${t}</span>`).join('');
+
+// ---- next exam with a live countdown ----
+const up = courses.find(p => p.exam && parseDay(p.exam) >= today0());
 if (up) {
-  const d = parseDay(up.exam), days = Math.round((d - todayStart) / DAY);
-  document.getElementById('next').innerHTML = `<div class="next">⏰ Next exam: ${esc(up.title)} · ${fmt(d)} (${days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days'})<a href="${BASE}${encodeURI(up.path)}/">Study now →</a></div>`;
+  const at = examAt(up);
+  $('next').innerHTML = `<div class="next rise" style="--i:3" role="region" aria-label="Next exam">
+    <div><div class="nx-label">⏰ Next exam</div><div class="nx-title">${esc(up.title)}</div><div class="nx-date">${fmt(at)}${up.time ? ' · ' + up.time : ''}</div></div>
+    <div class="nx-right"><div class="cd" id="cd" aria-live="off"></div><a class="btn" href="${href(up)}">Study now →</a></div></div>`;
+  const tick = () => {
+    const ms = at - Date.now(), el = $('cd'); if (!el) return;
+    if (!up.time) { const d = Math.round((parseDay(up.exam) - today0()) / DAY); el.innerHTML = `<div class="u"><b>${d}</b><small>${d === 1 ? 'day' : 'days'}</small></div>`; return; }
+    if (ms <= 0) { el.innerHTML = '<div class="u"><b>🍀</b><small>good luck</small></div>'; return; }
+    const d = Math.floor(ms / DAY), h = Math.floor(ms % DAY / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    el.innerHTML = [[d, 'days'], [h, 'hrs'], [m, 'min']].map(([v, l]) => `<div class="u"><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+  };
+  tick(); setInterval(tick, 15000);
 }
+
+// ---- Christmas toggle (stored under its own key) ----
+const root = document.documentElement, tg = $('toggle');
+const sync = () => tg.setAttribute('aria-pressed', root.classList.contains('xmas'));
+tg.addEventListener('click', () => { const on = root.classList.toggle('xmas'); try { localStorage.setItem('studyhub_xmas', on ? '1' : '0'); } catch (e) {} sync(); drawLights(); snow(on); });
+sync();
+
+// ---- string lights ----
+function drawLights() {
+  const svg = $('lightsSvg'), w = window.innerWidth, n = Math.max(8, Math.round(w / 70)), cols = ['#ff3b4f', '#ffd166', '#3ecf7e', '#4cc9ff', '#ff8fd0'];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 46" width="${w}" height="46">`;
+  let path = 'M0 6'; for (let i = 0; i < n; i++) { const x0 = i * w / n, x1 = (i + 1) * w / n; path += ` Q${(x0 + x1) / 2} 26 ${x1} 6`; }
+  s += `<path d="${path}" fill="none" stroke="#2f3b2f" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) { const x = (i + .5) * w / n, c = cols[i % cols.length];
+    s += `<rect x="${x - 3}" y="14" width="6" height="5" rx="1" fill="#3a463a"/><ellipse class="bulb" cx="${x}" cy="25" rx="5.5" ry="8" fill="${c}" style="color:${c};animation-delay:${(i % 5) * 0.45}s"/>`; }
+  svg.outerHTML = s.replace('<svg ', '<svg id="lightsSvg" preserveAspectRatio="none" ');
+}
+drawLights(); addEventListener('resize', () => { if (root.classList.contains('xmas')) drawLights(); });
+
+// ---- snowfall (off with reduced motion, pauses when the tab is hidden) ----
+let raf = null;
+function snow(on) {
+  const cv = $('snow'); cancelAnimationFrame(raf); raf = null;
+  if (!on || RM) { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); return; }
+  const ctx = cv.getContext('2d'); let W, H, flakes;
+  const size = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: Math.round(Math.min(140, W / 9)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + .8, s: Math.random() * .6 + .35, d: Math.random() * Math.PI * 2 })); };
+  size(); addEventListener('resize', size);
+  const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  const loop = () => {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = dark() ? 'rgba(255,255,255,.85)' : 'rgba(150,170,200,.75)';
+    for (const f of flakes) { f.d += .01; f.y += f.s; f.x += Math.sin(f.d) * .4; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+    raf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+snow(root.classList.contains('xmas'));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = null; } else if (root.classList.contains('xmas') && !raf) snow(true); });
 </script>
 </body>
 </html>

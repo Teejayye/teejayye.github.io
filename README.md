@@ -7,7 +7,7 @@
 [![Instagram](https://img.shields.io/badge/Instagram-@tjvk1802-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/tjvk1802/)
 [![TikTok](https://img.shields.io/badge/TikTok-@teejay.yeh-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@teejay.yeh)
 
-💬 **Found this useful? Follow me on Instagram [@tjvk1802](https://www.instagram.com/tjvk1802/) and TikTok [@teejay.yeh](https://www.tiktok.com/@teejay.yeh), and send the link to your classmates!**
+💬 **Found this useful? Follow me on Instagram [@tjvk1802](https://www.instagram.com/tjvk1802/), and send the link to your classmates!**
 
 ### 👉 [**Open the study portals**](https://teejayye.github.io/) 👈
 
